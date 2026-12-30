@@ -1,0 +1,70 @@
+activity_query 
+
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F8FAFC"
+    android:orientation="vertical">
+​
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#0D9488"
+        android:padding="20dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Query Results" android:textColor="#FFFFFF" android:textSize="22sp" android:textStyle="bold" />
+    </LinearLayout>
+​
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="20dp">
+​
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Query 1" android:textColor="#1E293B" android:textSize="18sp" android:textStyle="bold" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="4dp" android:fontFamily="monospace" android:textColor="#334155" android:textSize="13sp"
+                android:text="SELECT Firstname, Surname\nFROM userlist\nWHERE Equipment = \'tablet02\'\nAND `date borrowed` &lt;= \'2026-04-01\'\nAND (`date returned` &gt; \'2026-04-01\'\n     OR `date returned` IS NULL);" />
+            <TextView android:id="@+id/tvQuery1" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="6dp" android:layout_marginBottom="20dp" android:background="#FFFFFF"
+                android:minHeight="44dp" android:padding="12dp" android:textColor="#1E293B" />
+​
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Query 2" android:textColor="#1E293B" android:textSize="18sp" android:textStyle="bold" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="4dp" android:fontFamily="monospace" android:textColor="#334155" android:textSize="13sp"
+                android:text="SELECT DISTINCT Equipment\nFROM userlist\nWHERE `date borrowed` &lt;= \'2026-05-01\'\nAND (`date returned` &gt; \'2026-05-01\'\n     OR `date returned` IS NULL);" />
+            <TextView android:id="@+id/tvQuery2" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="6dp" android:layout_marginBottom="20dp" android:background="#FFFFFF"
+                android:minHeight="44dp" android:padding="12dp" android:textColor="#1E293B" />
+​
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Query 3" android:textColor="#1E293B" android:textSize="18sp" android:textStyle="bold" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="4dp" android:fontFamily="monospace" android:textColor="#334155" android:textSize="13sp"
+                android:text="SELECT Equipment, Firstname, Surname,\ndate(`date borrowed`, \'+\' ||\n     `length of loan (in months)` || \' months\')\n     AS Date_Due\nFROM userlist\nWHERE strftime(\'%Y-%m\', Date_Due) = \'2026-07\'\nORDER BY Date_Due;" />
+            <TextView android:id="@+id/tvQuery3" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="6dp" android:layout_marginBottom="20dp" android:background="#FFFFFF"
+                android:minHeight="44dp" android:padding="12dp" android:textColor="#1E293B" />
+​
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Query 4 result" android:textColor="#1E293B" android:textSize="18sp" android:textStyle="bold" />
+​
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="6dp">
+                <EditText android:id="@+id/etDevice" android:layout_width="0dp" android:layout_height="54dp"
+                    android:layout_weight="1" android:background="#FFFFFF" android:hint="Device name"
+                    android:inputType="text" android:padding="12dp" android:textColor="#1E293B" android:textColorHint="#64748B" />
+                <Button android:id="@+id/btnEnter" android:layout_width="wrap_content" android:layout_height="54dp"
+                    android:layout_marginStart="10dp" android:backgroundTint="#0D9488" android:text="Enter" android:textColor="#FFFFFF" />
+            </LinearLayout>
+            <TextView android:id="@+id/tvQuery4" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="6dp" android:layout_marginBottom="20dp" android:background="#FFFFFF"
+                android:minHeight="44dp" android:padding="12dp" android:textColor="#1E293B" />
+​
+            <Button android:id="@+id/btnBackToScanner" android:layout_width="match_parent" android:layout_height="54dp"
+                android:backgroundTint="#334155" android:text="Back to Scanner" android:textColor="#FFFFFF" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
+​
